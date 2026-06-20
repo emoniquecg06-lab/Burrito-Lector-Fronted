@@ -1,0 +1,72 @@
+.galeria__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+}
+
+.galeria__search {
+  max-width: 280px;
+}
+
+.galeria__status {
+  color: var(--bl-text-muted);
+}
+
+.galeria__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.2rem;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--bl-text);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(31, 34, 51, 0.1);
+  }
+}
+
+.book-card__cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--bl-primary-soft);
+}
+
+.book-card__body {
+  padding: 0.9rem 1rem 1.1rem;
+}
+
+.book-card__genre {
+  margin: 0 0 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bl-primary);
+}
+
+.book-card__title {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.book-card__authors {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--bl-text-muted);
+}

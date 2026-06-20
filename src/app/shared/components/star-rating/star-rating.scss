@@ -1,0 +1,26 @@
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 1.15rem;
+  line-height: 1;
+
+  &.stars--sm { font-size: 0.85rem; }
+  &.stars--lg { font-size: 1.6rem; }
+
+  &.stars--interactive .star {
+    cursor: pointer;
+  }
+}
+
+.star {
+  color: var(--bl-border, #e1e4ee);
+  transition: color 0.12s ease, transform 0.12s ease;
+
+  &.star--filled {
+    color: var(--bl-warning, #ffb648);
+  }
+}
+
+.stars--interactive .star:hover {
+  transform: scale(1.12);
+}

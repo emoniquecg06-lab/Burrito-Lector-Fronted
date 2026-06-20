@@ -1,0 +1,64 @@
+<h1>Usuarios</h1>
+<p class="usuarios__subtitle">
+  Asigna el rol Editor o Admin a un lector, o elimina cuentas. No existe un endpoint para "quitar" un rol,
+  así que las promociones son de un solo sentido (User → Editor → Admin).
+</p>
+
+@if (errorMsg()) {
+  <div class="bl-alert bl-alert--danger">{{ errorMsg() }}</div>
+}
+
+@if (loading()) {
+  <p class="status">Cargando usuarios…</p>
+} @else if (users().length === 0) {
+  <p class="status">No hay usuarios registrados todavía.</p>
+} @else {
+  <div class="bl-card usuarios__table-wrap">
+    <table class="usuarios__table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.id) {
+          <tr>
+            <td>
+              {{ user.name }}
+              @if (user.id === myId) {
+                <span class="usuarios__you">(tú)</span>
+              }
+            </td>
+            <td>{{ user.email }}</td>
+            <td>
+              <span class="role-badge" [class]="'role-badge--' + user.role.toLowerCase()">{{ user.role }}</span>
+            </td>
+            <td class="usuarios__actions">
+              @if (user.role === Role.USER) {
+                <button class="bl-btn bl-btn--ghost" [disabled]="busyId() === user.id" (click)="makeEditor(user)">
+                  Hacer editor
+                </button>
+                <button class="bl-btn bl-btn--ghost" [disabled]="busyId() === user.id" (click)="makeAdmin(user)">
+                  Hacer admin
+                </button>
+              }
+              @if (user.role === Role.EDITOR) {
+                <button class="bl-btn bl-btn--ghost" [disabled]="busyId() === user.id" (click)="makeAdmin(user)">
+                  Hacer admin
+                </button>
+              }
+              @if (user.id !== myId) {
+                <button class="bl-btn bl-btn--danger" [disabled]="busyId() === user.id" (click)="deleteUser(user)">
+                  Eliminar
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

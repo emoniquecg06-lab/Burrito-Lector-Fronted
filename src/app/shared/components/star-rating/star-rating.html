@@ -1,0 +1,16 @@
+<span
+  class="stars"
+  [class.stars--interactive]="interactive()"
+  [class.stars--sm]="size() === 'sm'"
+  [class.stars--lg]="size() === 'lg'"
+  (mouseleave)="onLeave()"
+>
+  @for (star of stars; track star) {
+    <span
+      class="star"
+      [class.star--filled]="isFilled(star)"
+      (click)="onClick(star)"
+      (mouseenter)="onHover(star)"
+    >★</span>
+  }
+</span>

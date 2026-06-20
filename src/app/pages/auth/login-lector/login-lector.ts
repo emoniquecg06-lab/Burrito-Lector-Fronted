@@ -1,0 +1,53 @@
+/**
+ * Gestiona el inicio de sesión
+ * para usuarios lectores.
+ */
+
+import { Component, inject, signal } from '@angular/core';
+import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
+
+@Component({
+  selector: 'app-login-lector',
+  standalone: true,
+  imports: [ReactiveFormsModule, RouterLink],
+  templateUrl: './login-lector.html',
+  styleUrl: '../auth-page.scss',
+})
+export class LoginLector {
+  private fb = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private router = inject(Router);
+
+  loading = signal(false);
+  errorMsg = signal<string | null>(null);
+
+  form = this.fb.nonNullable.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(8)]],
+  });
+
+  submit(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.loading.set(true);
+    this.errorMsg.set(null);
+
+    this.authService.login(this.form.getRawValue()).subscribe({
+      next: () => {
+        const user = this.authService.currentUser();
+        this.router.navigateByUrl(this.authService.getHomeRouteForRole(user!.role));
+      },
+      error: (err) => {
+        this.loading.set(false);
+        this.errorMsg.set(err.status === 404 || err.status === 401
+          ? 'Correo o clave incorrectos.'
+          : 'No se pudo iniciar sesión. Intenta de nuevo.');
+      },
+    });
+  }
+}

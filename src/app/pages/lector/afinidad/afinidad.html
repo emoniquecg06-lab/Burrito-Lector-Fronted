@@ -1,0 +1,36 @@
+<h1>Afinidad</h1>
+<p class="afinidad__subtitle">
+  Lectores que calificaron parecido a ti los mismos libros que tú ya calificaste
+  (diferencia de calificación de 1 estrella o menos).
+</p>
+
+@if (loading()) {
+  <p class="status">Calculando afinidades…</p>
+} @else if (errorMsg()) {
+  <div class="bl-alert bl-alert--danger">{{ errorMsg() }}</div>
+} @else if (rows().length === 0) {
+  <p class="status">Todavía no tenemos lectores afines a ti. Califica más libros para descubrirlos.</p>
+} @else {
+  <div class="bl-card afinidad__table-wrap">
+    <table class="afinidad__table">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Lector</th>
+          <th>Su rating</th>
+          <th>Mi rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.titulo + row.lector) {
+          <tr>
+            <td>{{ row.titulo }}</td>
+            <td>{{ row.lector }}</td>
+            <td>{{ row.suRating }} ★</td>
+            <td>{{ row.miRating }} ★</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

@@ -1,0 +1,79 @@
+<!--
+Formulario para registrar o actualizar libros.
+-->
+<a class="back-link" routerLink="/burritoadministrador/libros">← Volver a libros</a>
+<h1>{{ isEditMode ? 'Editar libro' : 'Agregar libro' }}</h1>
+
+@if (loading()) {
+<p class="status">Cargando…</p>
+} @else {
+@if (errorMsg()) {
+<div class="bl-alert bl-alert--danger">{{ errorMsg() }}</div>
+}
+
+<form class="libro-form" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="libro-form__cover">
+    <label class="bl-label">Portada</label>
+    @if (coverToShow()) {
+    <img class="libro-form__preview" [src]="coverToShow()" alt="Portada" />
+    }
+    <input class="bl-input" type="file" accept="image/png,image/jpeg,image/webp" (change)="onFileSelected($event)" />
+    @if (isEditMode) {
+    <p class="libro-form__hint">Deja este campo vacío para conservar la portada actual.</p>
+    }
+  </div>
+
+  <div class="libro-form__fields">
+    <div>
+      <label class="bl-label" for="title">Título</label>
+      <input id="title" class="bl-input" type="text" formControlName="title" maxlength="50" />
+      @if (form.controls.title.touched && form.controls.title.invalid) {
+      <p class="bl-field-error">Obligatorio, máximo 50 caracteres.</p>
+      }
+    </div>
+
+    <div>
+      <label class="bl-label" for="authors">Autores</label>
+      <input id="authors" class="bl-input" type="text" formControlName="authors" maxlength="250" />
+      @if (form.controls.authors.touched && form.controls.authors.invalid) {
+      <p class="bl-field-error">Obligatorio, máximo 250 caracteres.</p>
+      }
+    </div>
+
+    <div class="libro-form__row">
+      <div>
+        <label class="bl-label" for="editorial">Editorial</label>
+        <input id="editorial" class="bl-input" type="text" formControlName="editorial" maxlength="50" />
+        @if (form.controls.editorial.touched && form.controls.editorial.invalid) {
+        <p class="bl-field-error">Obligatorio, máximo 50 caracteres.</p>
+        }
+      </div>
+
+      <div>
+        <label class="bl-label" for="genre">Género</label>
+        <select id="genre" class="bl-select" formControlName="genre">
+          <option value="" disabled>Selecciona uno</option>
+          @for (g of genreOptions; track g) {
+          <option [value]="g">{{ g }}</option>
+          }
+        </select>
+        @if (form.controls.genre.touched && form.controls.genre.invalid) {
+        <p class="bl-field-error">Selecciona un género.</p>
+        }
+      </div>
+    </div>
+
+    <div>
+      <label class="bl-label" for="synopsis">Sinopsis</label>
+      <textarea id="synopsis" class="bl-textarea" rows="5" formControlName="synopsis" maxlength="5000"></textarea>
+      @if (form.controls.synopsis.touched && form.controls.synopsis.invalid) {
+      <p class="bl-field-error">Obligatoria, máximo 5000 caracteres.</p>
+      }
+    </div>
+
+    <button class="bl-btn bl-btn--primary" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Guardando…' : (isEditMode ? 'Guardar cambios' : 'Agregar libro') }}
+    </button>
+  </div>
+</form>
+}

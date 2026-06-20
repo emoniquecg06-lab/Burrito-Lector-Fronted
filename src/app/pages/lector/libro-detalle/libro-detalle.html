@@ -1,0 +1,67 @@
+<a class="back-link" routerLink="/burritolector/galeria">← Volver a la galería</a>
+
+@if (loading()) {
+  <p class="status">Cargando…</p>
+} @else if (errorMsg()) {
+  <div class="bl-alert bl-alert--danger">{{ errorMsg() }}</div>
+} @else if (book()) {
+  <div class="detalle">
+    <img class="detalle__cover" [src]="portadaUrl()" [alt]="book()!.title" />
+
+    <div class="detalle__info">
+      <p class="detalle__genre">{{ book()!.genre }}</p>
+      <h1 class="detalle__title">{{ book()!.title }}</h1>
+      <p class="detalle__meta">{{ book()!.authors }} · {{ book()!.editorial }}</p>
+      <p class="detalle__synopsis">{{ book()!.synopsis }}</p>
+
+      @if (isReader()) {
+        <div class="my-rating bl-card">
+          <h3>Mi puntuación</h3>
+          <app-star-rating
+            [rating]="myRating()"
+            [interactive]="true"
+            size="lg"
+            (ratingChange)="myRating.set($event)"
+          />
+          <textarea
+            class="bl-textarea"
+            rows="3"
+            placeholder="¿Qué te pareció este libro?"
+            [ngModel]="myContent()"
+            (ngModelChange)="myContent.set($event)"
+          ></textarea>
+
+          @if (reviewMsg()) {
+            <p class="my-rating__msg">{{ reviewMsg() }}</p>
+          }
+
+          <div class="my-rating__actions">
+            <button class="bl-btn bl-btn--primary" (click)="saveReview()" [disabled]="savingReview()">
+              {{ book()!.myReview ? 'Actualizar reseña' : 'Publicar reseña' }}
+            </button>
+            @if (book()!.myReview) {
+              <button class="bl-btn bl-btn--ghost" (click)="deleteReview()">Eliminar</button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="reviews">
+    <h2>Reseñas de otros lectores</h2>
+    @if (otherReviews().length === 0) {
+      <p class="status">Todavía no hay otras reseñas para este libro.</p>
+    } @else {
+      @for (review of otherReviews(); track review.id) {
+        <div class="review-item bl-card">
+          <div class="review-item__head">
+            <strong>{{ review.user.name }}</strong>
+            <app-star-rating [rating]="review.rating" size="sm" />
+          </div>
+          <p>{{ review.content }}</p>
+        </div>
+      }
+    }
+  </div>
+}

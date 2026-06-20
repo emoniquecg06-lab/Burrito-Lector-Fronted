@@ -1,0 +1,29 @@
+<a class="back-link" routerLink="/burritoadministrador/libros">← Volver a libros</a>
+<h1>Eliminar libro</h1>
+
+@if (loading()) {
+  <p class="status">Cargando…</p>
+} @else if (book()) {
+  <div class="confirm-card bl-card">
+    <img class="confirm-card__cover" [src]="portadaUrl()" [alt]="book()!.title" />
+    <div class="confirm-card__info">
+      <h3>{{ book()!.title }}</h3>
+      <p>{{ book()!.authors }} · {{ book()!.editorial }}</p>
+
+      @if (errorMsg()) {
+        <div class="bl-alert bl-alert--danger">{{ errorMsg() }}</div>
+      }
+
+      <p class="confirm-card__warning">
+        Esta acción eliminará el libro y todas sus reseñas. No se puede deshacer.
+      </p>
+
+      <div class="confirm-card__actions">
+        <button class="bl-btn bl-btn--danger" (click)="confirmDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Eliminando…' : 'Eliminar' }}
+        </button>
+        <a class="bl-btn bl-btn--ghost" routerLink="/burritoadministrador/libros">Cancelar</a>
+      </div>
+    </div>
+  </div>
+}

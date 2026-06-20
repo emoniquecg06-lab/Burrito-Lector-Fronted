@@ -1,0 +1,42 @@
+<div class="auth-card bl-card">
+  <p class="auth-brand">🦙 Burrito Lector</p>
+  <h1 class="auth-title">Registro</h1>
+
+  @if (errorMsg()) {
+    <div class="bl-alert bl-alert--danger">{{ errorMsg() }}</div>
+  }
+
+  <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+      <label class="bl-label" for="name">Nombre completo</label>
+      <input id="name" class="bl-input" type="text" formControlName="name" placeholder="Tu nombre" autocomplete="name" />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <p class="bl-field-error">El nombre es obligatorio.</p>
+      }
+    </div>
+
+    <div>
+      <label class="bl-label" for="email">Correo</label>
+      <input id="email" class="bl-input" type="email" formControlName="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <p class="bl-field-error">Ingresa un correo válido.</p>
+      }
+    </div>
+
+    <div>
+      <label class="bl-label" for="password">Clave</label>
+      <input id="password" class="bl-input" type="password" formControlName="password" placeholder="Entre 8 y 20 caracteres" autocomplete="new-password" />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <p class="bl-field-error">Debe tener entre 8 y 20 caracteres.</p>
+      }
+    </div>
+
+    <button class="bl-btn bl-btn--primary auth-submit" type="submit" [disabled]="loading()">
+      {{ loading() ? 'Creando cuenta…' : 'Registrarse' }}
+    </button>
+  </form>
+
+  <p class="auth-footer">
+    ¿Ya tienes cuenta? <a routerLink="/burritolector/login">Ingresar</a>
+  </p>
+</div>

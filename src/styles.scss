@@ -1,0 +1,114 @@
+:root {
+  --bl-primary: #5b5fef;
+  --bl-primary-dark: #4448c9;
+  --bl-primary-soft: #eef0ff;
+  --bl-success: #2bb673;
+  --bl-danger: #ef4444;
+  --bl-warning: #ffb648;
+  --bl-text: #1f2233;
+  --bl-text-muted: #767a90;
+  --bl-border: #e4e6f1;
+  --bl-bg: #f6f7fb;
+  --bl-surface: #ffffff;
+  --bl-radius: 14px;
+  --bl-shadow: 0 4px 18px rgba(31, 34, 51, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bl-bg);
+  color: var(--bl-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--bl-primary);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.bl-card {
+  background: var(--bl-surface);
+  border-radius: var(--bl-radius);
+  box-shadow: var(--bl-shadow);
+  border: 1px solid var(--bl-border);
+}
+
+.bl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1.3rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.05s ease;
+
+  &:active { transform: translateY(1px); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  &.bl-btn--primary { background: var(--bl-primary); color: #fff; }
+  &.bl-btn--success { background: var(--bl-success); color: #fff; }
+  &.bl-btn--danger { background: var(--bl-danger); color: #fff; }
+  &.bl-btn--ghost { background: transparent; color: var(--bl-text-muted); border: 1px solid var(--bl-border); }
+
+  &:hover:not(:disabled) { filter: brightness(0.95); }
+}
+
+.bl-input,
+.bl-textarea,
+.bl-select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--bl-border);
+  background: var(--bl-surface);
+  color: var(--bl-text);
+
+  &:focus {
+    outline: none;
+    border-color: var(--bl-primary);
+    box-shadow: 0 0 0 3px var(--bl-primary-soft);
+  }
+}
+
+.bl-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bl-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.bl-field-error {
+  color: var(--bl-danger);
+  font-size: 0.78rem;
+  margin-top: 0.3rem;
+}
+
+.bl-alert {
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+
+  &.bl-alert--danger { background: #fdeeee; color: #b02a2a; }
+  &.bl-alert--success { background: #e9f8f0; color: #1c7e51; }
+}

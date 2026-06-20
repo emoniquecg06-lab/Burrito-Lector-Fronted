@@ -1,0 +1,27 @@
+<!--
+Plantilla visual del panel administrativo.
+Contiene la estructura base para todas las vistas del administrador.
+-->
+
+<div class="layout">
+  <aside class="layout__sidebar">
+    <div class="layout__brand">🦙 Burrito admin</div>
+    <nav class="layout__nav">
+      <a routerLink="/burritoadministrador/dash" routerLinkActive="is-active">Dash</a>
+      <a routerLink="/burritoadministrador/libros" routerLinkActive="is-active">Libros</a>
+      @if (currentUser()?.role === Role.ADMIN) {
+      <a routerLink="/burritoadministrador/usuarios" routerLinkActive="is-active">Usuarios</a>
+      }
+    </nav>
+    <button class="layout__logout" (click)="logout()">Salir</button>
+  </aside>
+
+  <div class="layout__main">
+    <header class="layout__topbar">
+      <span class="layout__user">{{ currentUser()?.name }}</span>
+    </header>
+    <main class="layout__content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

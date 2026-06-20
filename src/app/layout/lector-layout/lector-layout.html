@@ -1,0 +1,23 @@
+<!--
+Plantilla visual principal para los usuarios lectores.
+-->
+
+<div class="layout">
+  <aside class="layout__sidebar">
+    <div class="layout__brand">🦙 Burrito Lector</div>
+    <nav class="layout__nav">
+      <a routerLink="/burritolector/galeria" routerLinkActive="is-active">Galería</a>
+      <a routerLink="/burritolector/afinidad" routerLinkActive="is-active">Afinidad</a>
+    </nav>
+    <button class="layout__logout" (click)="logout()">Salir</button>
+  </aside>
+
+  <div class="layout__main">
+    <header class="layout__topbar">
+      <span class="layout__user">{{ currentUser()?.name }}</span>
+    </header>
+    <main class="layout__content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

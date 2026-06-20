@@ -1,0 +1,49 @@
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bl-text-muted);
+}
+
+h1 {
+  margin: 0 0 1.4rem;
+  font-size: 1.4rem;
+}
+
+.status {
+  color: var(--bl-text-muted);
+}
+
+.confirm-card {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.4rem;
+  max-width: 560px;
+}
+
+.confirm-card__cover {
+  width: 110px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: var(--bl-primary-soft);
+}
+
+.confirm-card__info {
+  h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+  p { margin: 0; color: var(--bl-text-muted); font-size: 0.88rem; }
+}
+
+.confirm-card__warning {
+  margin-top: 0.9rem !important;
+  color: var(--bl-danger) !important;
+  font-size: 0.84rem !important;
+}
+
+.confirm-card__actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}

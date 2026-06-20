@@ -1,0 +1,42 @@
+<div class="libros__header">
+  <h1>Libros</h1>
+  <a class="bl-btn bl-btn--primary" routerLink="/burritoadministrador/libros/agregar">+ Agregar libro</a>
+</div>
+
+@if (loading()) {
+  <p class="status">Cargando libros…</p>
+} @else if (errorMsg()) {
+  <div class="bl-alert bl-alert--danger">{{ errorMsg() }}</div>
+} @else if (books().length === 0) {
+  <p class="status">Todavía no hay libros registrados.</p>
+} @else {
+  <div class="bl-card libros__table-wrap">
+    <table class="libros__table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Título</th>
+          <th>Autores</th>
+          <th>Género</th>
+          <th>Editorial</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (book of books(); track book.id) {
+          <tr>
+            <td><img class="libros__thumb" [src]="portadaUrl(book)" [alt]="book.title" /></td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.authors }}</td>
+            <td>{{ book.genre }}</td>
+            <td>{{ book.editorial }}</td>
+            <td class="libros__actions">
+              <a class="bl-btn bl-btn--ghost" [routerLink]="['/burritoadministrador/libros/editar', book.id]">Editar</a>
+              <a class="bl-btn bl-btn--danger" [routerLink]="['/burritoadministrador/libros/eliminar', book.id]">Eliminar</a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "dist/burrito-lector-frontend/browser",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
